@@ -1,0 +1,54 @@
+partitions: 4
+producer_rate: 1000
+duplicate_rate: 0.02
+delayed_event_rate: 0.02
+max_delay_seconds: 20
+window_minutes: 60
+hll_precision: 12
+dgim_max_window: 10000
+bloom_expected_items: 200000
+bloom_false_positive_target: 0.01
+lsh_num_hashes: 100
+lsh_bands: 20
+lsh_rows_per_band: 5
+jaccard_threshold: 0.5
+kafka_bootstrap: 127.0.0.1:9092
+topics:
+  raw: taxi.raw
+  clean: taxi.clean
+  metrics: taxi.metrics
+  lsh: taxi.lsh
+key_mode: pickup_zone
+consumers: 4
+stage3_slots: 2
+max_offsets_per_trigger: 50000
+trigger_seconds: 1
+data_file: /Users/niischay/Downloads/yellow_tripdata_2026-01.parquet
+segment_start: '2026-01-12 00:00:00'
+max_events: 200000
+max_trip_minutes: 1440
+max_trip_distance: 500
+max_fare: 1000
+reservoir_sizes:
+- 100
+- 1000
+- 10000
+primary_reservoir_k: 1000
+dgim_queries:
+- 1000
+- 5000
+- 10000
+dgim_primary_k: 5000
+dgim_r: 8
+sampling_budget_events: 1000
+diverse_min_dropoffs: 10
+report_interval_sec: 5
+allowed_lateness_minutes: 300
+idle_flush_sec: 12
+lsh_min_trips: 20
+lsh_extra_settings:
+- - 50
+  - 2
+- - 10
+  - 10
+lsh_max_candidate_pairs_logged: 200

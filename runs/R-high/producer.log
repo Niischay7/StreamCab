@@ -1,0 +1,15 @@
+[producer] segment: 200000 trips 2026-01-12 00:00:00 -> 2026-01-13 18:29:57 (loaded in 1.7s), target 30000 ev/s, key_mode=pickup_zone
+[producer] 60619/200000 unique, sent 60000 (29997 ev/s actual)
+[producer] 120484/200000 unique, sent 120044 (29879 ev/s actual)
+[producer] 180234/200000 unique, sent 180044 (29999 ev/s actual)
+[producer] 200000/200000 unique, sent 200750 (25025 ev/s actual)
+[producer] 200000/200000 unique, sent 201244 (19953 ev/s actual)
+[producer] 200000/200000 unique, sent 201684 (16508 ev/s actual)
+[producer] 200000/200000 unique, sent 202082 (14223 ev/s actual)
+[producer] 200000/200000 unique, sent 202500 (12487 ev/s actual)
+[producer] 200000/200000 unique, sent 202914 (11134 ev/s actual)
+[producer] 200000/200000 unique, sent 203323 (10042 ev/s actual)
+[producer] 200000/200000 unique, sent 203686 (9154 ev/s actual)
+[producer] 200000/200000 unique, sent 203907 (8408 ev/s actual)
+[producer] 200000/200000 unique, sent 203984 (7770 ev/s actual)
+[producer] DONE sent=203987 in 26.5s -> 29940.2 ev/s actual (requested 30000); dup=3987 delayed=3902 skew=0.3062

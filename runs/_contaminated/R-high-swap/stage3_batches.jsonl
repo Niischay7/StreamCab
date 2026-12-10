@@ -1,0 +1,3 @@
+{"batch_id": 1, "ts_ms": 1791789032833, "rows": 8473, "proc_ms": 8230, "events_total": 8472, "windows_closed": 2, "late_dropped": 1}
+{"batch_id": 2, "ts_ms": 1791789039376, "rows": 26339, "proc_ms": 4865, "events_total": 34778, "windows_closed": 6, "late_dropped": 34}
+{"batch_id": 3, "ts_ms": 1791789062878, "rows": 23168, "proc_ms": 18987, "events_total": 57773, "windows_closed": 2, "late_dropped": 207}

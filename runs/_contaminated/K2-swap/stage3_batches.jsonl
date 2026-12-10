@@ -1,0 +1,9 @@
+{"batch_id": 1, "ts_ms": 1791788910080, "rows": 2000, "proc_ms": 5344, "events_total": 2000, "windows_closed": 0, "late_dropped": 0}
+{"batch_id": 2, "ts_ms": 1791788915613, "rows": 3952, "proc_ms": 2057, "events_total": 5952, "windows_closed": 1, "late_dropped": 0}
+{"batch_id": 3, "ts_ms": 1791788922719, "rows": 49526, "proc_ms": 6364, "events_total": 55399, "windows_closed": 9, "late_dropped": 79}
+{"batch_id": 4, "ts_ms": 1791788925157, "rows": 18562, "proc_ms": 1074, "events_total": 73901, "windows_closed": 2, "late_dropped": 139}
+{"batch_id": 5, "ts_ms": 1791788933338, "rows": 30927, "proc_ms": 5487, "events_total": 104698, "windows_closed": 4, "late_dropped": 269}
+{"batch_id": 6, "ts_ms": 1791788936372, "rows": 3030, "proc_ms": 824, "events_total": 107716, "windows_closed": 3, "late_dropped": 281}
+{"batch_id": 7, "ts_ms": 1791788941468, "rows": 46508, "proc_ms": 3235, "events_total": 153518, "windows_closed": 12, "late_dropped": 987}
+{"batch_id": 8, "ts_ms": 1791788944697, "rows": 16746, "proc_ms": 1959, "events_total": 170064, "windows_closed": 3, "late_dropped": 1187}
+{"batch_id": 9, "ts_ms": 1791788947390, "rows": 30692, "proc_ms": 1986, "events_total": 198852, "windows_closed": 3, "late_dropped": 3091}

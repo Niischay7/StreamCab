@@ -1,0 +1,54 @@
+# Single configuration file for the whole pipeline. Every stage reads it with --config.
+# Experiments override individual keys (see scripts/run_experiment.py --set key=value).
+
+# ---- parameters fixed by the assignment ---------------------------------------------
+partitions: 4                # partitions of taxi.raw and taxi.clean
+producer_rate: 1000          # events/second
+duplicate_rate: 0.02         # 2% deliberate duplicate sends
+delayed_event_rate: 0.02     # 2% emitted late
+max_delay_seconds: 20        # delayed events are held back 1..20 wall-clock seconds
+window_minutes: 60           # event-time window length
+hll_precision: 12
+dgim_max_window: 10000
+bloom_expected_items: 200000
+bloom_false_positive_target: 0.01
+lsh_num_hashes: 100
+lsh_bands: 20
+lsh_rows_per_band: 5
+jaccard_threshold: 0.50
+
+# ---- infrastructure ------------------------------------------------------------------
+kafka_bootstrap: 127.0.0.1:9092
+topics:
+  raw: taxi.raw
+  clean: taxi.clean
+  metrics: taxi.metrics
+  lsh: taxi.lsh
+key_mode: pickup_zone        # pickup_zone (K1) | none (K2: explicit round-robin over partitions)
+consumers: 4                 # parallel processing slots = Spark local[N] for Stage 1 and Stage 2
+stage3_slots: 2
+max_offsets_per_trigger: 50000   # upper bound of one micro-batch (all partitions together)
+trigger_seconds: 1
+
+# ---- data ----------------------------------------------------------------------------
+data_file: /Users/niischay/Downloads/yellow_tripdata_2026-01.parquet
+segment_start: "2026-01-12 00:00:00"   # first pickup time of the replayed segment (Monday)
+max_events: 200000                     # unique trips replayed (~41 hours of event time)
+max_trip_minutes: 1440                 # Stage 1 rejects longer trips as invalid
+max_trip_distance: 500                 # Stage 1 rejects corrupt distances (the data has trips of 100,000+ miles)
+max_fare: 1000                         # Stage 1 rejects corrupt fares
+
+# ---- Stage 2 / 3 parameters ------------------------------------------------------------
+reservoir_sizes: [100, 1000, 10000]
+primary_reservoir_k: 1000          # the k reported in the top-level "sampling" object
+dgim_queries: [1000, 5000, 10000]
+dgim_primary_k: 5000
+dgim_r: 8                          # max buckets per size; r=2 is classic DGIM (error up to ~50%), r=8 gives ~2%
+sampling_budget_events: 1000       # storage budget (events) per window for event vs entity sampling
+diverse_min_dropoffs: 10           # a pickup zone is "diverse" with >= 10 distinct drop-off zones
+report_interval_sec: 5
+allowed_lateness_minutes: 300      # event-time watermark delay (see README, 20 s wall delay ~ 4 h of event time at 1000 ev/s)
+idle_flush_sec: 12                 # close all open windows when no data arrives for this long
+lsh_min_trips: 20
+lsh_extra_settings: [[50, 2], [10, 10]]   # (bands, rows) pairs evaluated next to the default 20x5
+lsh_max_candidate_pairs_logged: 200

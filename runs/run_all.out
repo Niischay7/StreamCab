@@ -1,0 +1,11 @@
+[kafka] starting native single-node Kafka (KRaft, no Docker)
+[kafka] up (pid 44346)
+[run] 00:59:12 run 'default': partitions=4 consumers=4 key=pickup_zone rate=1000 events=200000
+[run] 00:59:15 topics recreated (taxi.raw/clean: 4 partitions, taxi.metrics/lsh: 1)
+[run] 00:59:21 all stages ready -> starting producer
+[run] 01:03:06 producer finished (exit 0) in 225.5s
+[run] 01:03:22 drained and flushed
+wrote /Users/niischay/Desktop/BDA_project_2/results/experiment_summary.csv (19 runs)
+[run] 01:03:32 done. results: runs/default/results.jsonl, results/experiment_summary.csv
+
+results/results.jsonl  results/experiment_summary.csv  runs/<run_id>/ (logs, config, per-run results)

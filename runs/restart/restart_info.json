@@ -1,0 +1,11 @@
+{
+  "before_kill": {
+    "stage2_events": 79194,
+    "lag_clean": 1975,
+    "producer_unique_done": 82805,
+    "t": 1791787961.115275,
+    "last_batch_id": 39
+  },
+  "lag_at_restart": 23974,
+  "t_restart": 1791787971.180893
+}

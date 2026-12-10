@@ -1,0 +1,2 @@
+{"ts": 1791787973.971333, "event": "state_restored", "last_batch_id": 39, "events_processed": 79194, "open_windows": 6}
+{"ts": 1791788054.2337961, "event": "flush_all", "reason": "idle_flush", "events": 201200}
