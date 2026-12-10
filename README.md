@@ -1,8 +1,10 @@
-# Kafka + Spark Structured Streaming Taxi Pipeline
+# StreamCab
+
+### Kafka + Spark Structured Streaming Taxi Pipeline
 
 A real-time analytics pipeline over **NYC Yellow Taxi trips (Jan 2026)**. A producer replays trips into **Apache Kafka**, three **PySpark Structured Streaming** stages clean, summarise and compare them with streaming algorithms (**Bloom filter, reservoir & entity sampling, HyperLogLog, DGIM, MinHash-LSH**), and a final consumer collects all results. Each run is fully configurable and recorded under `runs/<run_id>/`.
 
-> Course project: Big Data Analytics (BDA), Assignment 2, implementation 1. A later implementation of the same assignment is in [kafka-taxi-stream-analytics](https://github.com/Niischay7/kafka-taxi-stream-analytics).
+> Course project: Big Data Analytics (BDA), Assignment 2, implementation 1. A later implementation of the same assignment is in [SketchCab](https://github.com/Niischay7/SketchCab).
 
 ![Architecture](architecture.png)
 
