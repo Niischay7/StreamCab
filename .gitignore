@@ -15,3 +15,6 @@ __pycache__/
 *.ckpt
 checkpoints/
 CITI Program*
+
+.kafka-data/
+runs/*/ckpt_stage*/
